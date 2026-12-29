@@ -1,0 +1,17 @@
+# Only starter files belong in a shared checkout. New files are private by default.
+*
+!/.gitignore
+!/README.md
+!/START_HERE.md
+!/CLAUDE.md
+!/gig.py
+!/kit/
+!/kit/*.py
+!/tests/
+!/tests/*.py
+!/docs/
+!/docs/*.md
+!/.claude/
+!/.claude/skills/
+!/.claude/skills/*/
+!/.claude/skills/*/SKILL.md
