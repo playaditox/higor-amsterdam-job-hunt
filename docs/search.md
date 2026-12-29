@@ -1,0 +1,35 @@
+# How to run and verify a search
+
+Read the reviewed candidate and preferences. Run `python3 gig.py check` and confirm `reviewed` is true. Read existing IDs and outcomes before collecting roles. If the user asks for a narrower title, employer or location, stay within that request. A single role match uses the same checks without starting a broad scout.
+
+## Discovery
+
+- Search approved titles and agreed synonyms using WebSearch. Use first-party careers sites, public ATS listings, Dutch marketing boards and general job boards. Use boards to discover opportunities, then open the exact employer or ATS page with WebFetch. Rotate sources and titles across sessions. Start at the requested priority titles. Track unfinished searches rather than claiming full coverage.
+- Local search covers Amsterdam and Amstelveen first, then other confirmed Randstad workplaces such as Haarlem, Utrecht, Leiden, The Hague, Delft and Rotterdam. Verify ambiguous locations. Use the actual worksite. Head office location is insufficient.
+- Remote search covers employers anywhere with fully remote work performed in the Netherlands. Verify the vacancy permits a Netherlands-based worker, who would employ them and how sponsorship would be handled. “Remote”, “Europe”, “EMEA”, a time zone or a generic global remote policy alone is insufficient. A Netherlands-only remote job may be suitable where sponsorship is available. Remote roles limited to another country are excluded. Hybrid is local only. An employer of record or contractor arrangement does not prove a work permit route.
+- Build a reusable company list in `search-preferences/employers.md` with the organisation, careers link, relevant function, Dutch entity, potential hiring arrangement, source and date. Classify employers separately from vacancies. Avoid assuming that a marketing agency's client, an agency recruiter and the actual employer are interchangeable.
+- For sponsor-focused searches, prioritise exact phrases such as “visa sponsorship”, “work permit support” and “kennismigrant”, plus relevant employers from the IND register. Do not narrow the main search to one visa category. Cover local and remote roles unless narrowed.
+
+## Before listing a vacancy
+
+1. Check the full current employer description and working application route without filling anything in. Verify title, legal employer, location, contract type, requisition, language and live status. Check required skills and the candidate's exclusions. Keep inaccessible, stale, closed, uncertain or duplicate leads in the private run notes with the reason. Never present blocked board snippets as live. If web tools are unavailable, ask for the job text and URL and give a clearly provisional desk assessment only.
+2. Verify role-specific immigration wording, including negative statements. Copy a short exact excerpt into the appropriate quote field from the saved job text or a separate dated employer statement about that precise requisition. Never call relocation expenses, generic benefits, or the absence of a prohibition an offer of sponsorship. If sources conflict, set sponsorship to unknown, describe both and flag for follow-up. Explicit refusal or a requirement for existing unrestricted permission goes to `no` when incompatible with this candidate.
+3. For the [highly skilled migrant route](https://ind.nl/en/residence-permits/work/highly-skilled-migrant), match the exact employing entity and KVK number against the current [IND public register for work](https://ind.nl/en/public-register-recognised-sponsors/public-register-work). Record the check date, source update date in notes and identity evidence. A group name is insufficient. A missing entry or inaccessible register requires verification. The [European Blue Card](https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit) has different recognition rules. Do not impose the highly skilled migrant rule on it. If another route is relevant, check the official requirements.
+4. Check [current IND income requirements](https://ind.nl/en/required-amounts-income-requirements) for the applicable category and date, plus the market-rate condition when applicable. Compare only like-for-like salary components, periods and hours. Never infer age, reduced criteria, qualifying degree, future threshold, eligibility or guaranteed pay. If unknown, conflicting or spanning a threshold, keep income unknown. Record an income result only for the candidate's selected route, with the salary source, basis, date, IND link and reasoning. No automatic legal conclusions.
+5. Run `python3 gig.py form short-slug` for each new verified role. Fill the returned file using [the field guide](reference.md). Map **all** material duties, requirements and explicit preferences from the full description. Use separate exact quotes, one per distinct requirement. Compare each to confirmed evidence. Provide a reason and project IDs where supported. Never count duplicates, choose only favourable items, or convert an unknown into a confirmed lack of skill. Keep mandatory gaps and personal deal-breakers visible separately.
+6. Run `python3 gig.py record job-tracker/inbox/short-slug.json`. Resolve suspected duplicates against the direct URL, employer, worksite, job ID and role history. Use `--refresh J0001` only for the same role and `--distinct` only for a verified different requisition. Previous statuses survive refresh. A stale role or changed profile must be remapped before drafting. Recheck the live page before re-presenting any saved lead.
+
+## Return a useful shortlist
+
+Run `python3 gig.py list` with the requested scope. Restrict results to the current run's verified roles. Report by sponsorship group, then by location and evidence coverage. Exclude incompatible vacancies from recommendations even when coverage is high. Never move a weak or unknown case into the explicit group to reach a target number.
+
+| Result | Meaning |
+| --- | --- |
+| SPONSORSHIP OFFERED | Role-specific positive wording. Always show any outstanding route and pay checks. |
+| RECOGNISED ONLY | Employing entity found in IND register but no role-specific commitment. Keep separate. |
+| CHECK FIRST | Unresolved employment, sponsor, language, route or location issue. Explain what to verify. |
+| EXCLUDED | Incompatible or unverified live status. Count by reason, outside the suggested roles. |
+
+Show ID, employer, linked title, worksite, salary if published, evidence coverage, best relevant project, material gap and sponsor evidence with source and date. Explain that the percentage measures documented coverage of the assessed items. It does not predict hiring or permit approval. Keep evidence marked private out of application material.
+
+Close with coverage, blocked sources and the date. Write a new dated Markdown report in `job-tracker/runs/` with source URLs, duplicates, exclusions, evidence, work remaining and next title to check. When a role is promising but unclear, suggest a short question about the employing entity, NL remote arrangement and sponsorship. Never contact anyone. Wait for the candidate to choose a role.
